@@ -1,3 +1,7 @@
+package xml;
+
+import db.Database;
+import db.generator.SqlGenerator;
 import java.util.List;
 import java.util.Map;
 
@@ -37,7 +41,6 @@ public class XmlService {
             String sql = sqlGenerator.upsert(tableName, row);
             database.executeSQL(sql);
         }
-
     }
 
     public List<String> getColumnNames(String tableName) {
