@@ -23,6 +23,9 @@ public class XmlService {
 
     public String getTableDDL(String tableName) {
         List<String> fields = getColumnNames(tableName);
+        if (fields.isEmpty()) {
+            return "Такой таблицы не существует";
+        }
         return sqlGenerator.createTableDDL(tableName, fields);
     }
 
@@ -45,6 +48,10 @@ public class XmlService {
 
     public List<String> getColumnNames(String tableName) {
         return xmlProcessor.extractFields(tableName);
+    }
+
+    public void createTable(String sql) {
+        database.execute(sql);
     }
 
     private void validateStructure(String tableName, List<String> actualFields) {

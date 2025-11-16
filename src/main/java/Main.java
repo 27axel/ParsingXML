@@ -10,19 +10,10 @@ public class Main {
         Database database = new Database("jdbc:postgresql://localhost:5432/test_db", "postgres", "postgres");
         SqlGenerator sqlGenerator = new SqlGenerator();
         XmlService xmlService = new XmlService(xmlProcessor, database, sqlGenerator);
+        ConsoleApp consoleApp = new ConsoleApp(xmlService);
+
         xmlProcessor.process();
-
-        System.out.println(xmlService.getTableNames());
-        System.out.println(xmlService.getColumnNames("offers"));
-        String offersDDL = xmlService.getTableDDL("offers");
-        String categoriesDDL = xmlService.getTableDDL("categories");
-        String currenciesDDL = xmlService.getTableDDL("currencies");
-
-        database.execute(offersDDL);
-        database.execute(categoriesDDL);
-        database.execute(currenciesDDL);
-        xmlService.update();
-
+        consoleApp.run();
     }
 
 }
