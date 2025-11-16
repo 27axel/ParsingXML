@@ -18,9 +18,9 @@ public class Main {
         String categoriesDDL = xmlService.getTableDDL("categories");
         String currenciesDDL = xmlService.getTableDDL("currencies");
 
-        database.executeSQL(offersDDL);
-        database.executeSQL(categoriesDDL);
-        database.executeSQL(currenciesDDL);
+        database.execute(offersDDL);
+        database.execute(categoriesDDL);
+        database.execute(currenciesDDL);
         xmlService.update();
 
     }

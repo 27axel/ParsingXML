@@ -25,32 +25,23 @@ public class SqlGenerator {
     }
 
     public String upsert(String tableName, Map<String, String> row) {
-        String key;
-        if (row.containsKey("vendorCode")) {
-            key = "vendorCode";
-        } else {
-            key = "id";
-        }
+        String key = row.containsKey("vendorCode") ? "vendorCode" : "id";
 
         String columns = row.keySet().stream()
                 .map(k -> "\"" + k + "\"")
                 .collect(Collectors.joining(", "));
 
         String values = row.values().stream()
-                .map(v -> "'" + v.replace("'", "''") + "'")
+                .map(k -> "?")
                 .collect(Collectors.joining(", "));
 
         String updates = row.keySet().stream()
                 .filter(k -> !k.equals(key))
                 .map(k -> "\"" + k + "\" = EXCLUDED.\"" + k + "\"")
                 .collect(Collectors.joining(", "));
-        String sql = "INSERT INTO \"" + tableName + "\" (" + columns + ") VALUES (" + values + ")\n" +
-                "ON CONFLICT (\"" + key + "\")";
-        if (updates.isEmpty()) {
-            return sql + " DO NOTHING;";
-        } else {
-            return sql + " DO UPDATE SET " + updates + ";";
-        }
+
+        return  "INSERT INTO \"" + tableName + "\" (" + columns + ") VALUES (" + values + ")\n" +
+                "ON CONFLICT (\"" + key + "\")" + (updates.isEmpty() ? " DO NOTHING;" : " DO UPDATE SET " + updates + ";");
     }
 
 }

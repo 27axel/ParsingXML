@@ -39,7 +39,7 @@ public class XmlService {
 
         for (Map<String, String> row : rows) {
             String sql = sqlGenerator.upsert(tableName, row);
-            database.executeSQL(sql);
+            database.execute(sql, row);
         }
     }
 
